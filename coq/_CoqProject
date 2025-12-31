@@ -1,0 +1,53 @@
+-R theories ZkirCrypto
+
+-arg -w
+-arg -notation-overridden
+-arg -w
+-arg -redundant-canonical-projection
+
+theories/Field/Mersenne31.v
+
+theories/Foundations/FiniteTypes.v
+theories/Foundations/Vec.v
+theories/Foundations/BitVectors.v
+theories/Foundations/SHA256State.v
+theories/Foundations/DependentTactics.v
+
+theories/Reflection/BitExpr.v
+theories/Reflection/BitNormalize.v
+theories/Reflection/BitTactics.v
+theories/Reflection/BitExprTest.v
+theories/Reflection/GadgetAutomationDemo.v
+
+theories/DSL/CExpr.v
+theories/DSL/WExpr.v
+theories/DSL/Patterns.v
+theories/DSL/Gadget.v
+theories/DSL/Composition.v
+
+theories/Automation/ArithTactics.v
+theories/Automation/BitVectorTactics.v
+theories/Automation/ModularArith.v
+theories/Automation/SMTBridge.v
+theories/Automation/CombinedTactics.v
+
+theories/Gadgets/Bitwise/Xor.v
+theories/Gadgets/Bitwise/And.v
+theories/Gadgets/Bitwise/Or.v
+theories/Gadgets/Bitwise/Not.v
+theories/Gadgets/Bitwise/Rotr.v
+theories/Gadgets/Bitwise/Shr.v
+theories/Gadgets/Bitwise/Xor3.v
+
+theories/Gadgets/Arithmetic/Add32.v
+
+theories/Gadgets/Composite/SHA256/SHA256Spec.v
+theories/Gadgets/Composite/SHA256/SHA256.v
+
+theories/Synthesis/PrettyPrint.v
+theories/Synthesis/ExtractAll.v
+theories/Synthesis/TestExtract.v
+theories/Synthesis/ExtractXor.v
+
+theories/LookupTables/LookupTable.v
+theories/LookupTables/StandardTables.v

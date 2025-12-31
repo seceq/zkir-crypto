@@ -1,0 +1,67 @@
+[package]
+name = "zkir-crypto"
+version = "0.1.0"
+edition = "2021"
+authors = ["zkir contributors"]
+description = "Verified cryptographic AIR circuits for Plonky3"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/zkir/zkir-crypto"
+
+[dependencies]
+# Plonky3 dependencies (matching zkir-prover revision)
+p3-air = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-field = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-mersenne-31 = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-matrix = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-util = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-uni-stark = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-challenger = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-commit = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-dft = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-fri = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-symmetric = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-poseidon2 = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-merkle-tree = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-baby-bear = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-monty-31 = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-circle = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+p3-keccak = { git = "https://github.com/Plonky3/Plonky3.git", rev = "1ba4e5c" }
+tracing = "0.1"
+
+# Optional: for parallel trace generation
+rayon = { version = "1.8", optional = true }
+
+# Serialization (if needed)
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[dev-dependencies]
+# Testing
+criterion = "0.5"
+proptest = "1.4"
+hex = "0.4"
+serde_json = "1.0"
+
+[features]
+default = []
+parallel = ["rayon"]
+serde = ["dep:serde"]
+
+[[bench]]
+name = "gadgets"
+harness = false
+
+[[bench]]
+name = "crypto_primitives"
+harness = false
+
+[lib]
+name = "zkir_crypto"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.bench]
+inherits = "release"
